@@ -1,0 +1,11 @@
+{
+  "name": "Divine Egg Alert",
+  "short_name": "Divine Alert",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10152b",
+  "theme_color": "#10152b",
+  "description": "Fan-made Steal an Egg event notification dashboard",
+  "icons": []
+}
