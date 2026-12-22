@@ -1,12 +1,46 @@
-self.addEventListener('install',e=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-// Push event handler is ready for a future authorized Web Push/FCM integration.
-self.addEventListener('push',event=>{
- let data={title:'Divine Egg Alert',body:'Ada pembaruan event Steal an Egg!'};
- try{if(event.data)data={...data,...event.data.json()}}catch(_){}
- event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./icon-192.png',badge:'./icon-192.png'}));
+
+self.addEventListener('install', event => {
+  self.skipWaiting();
 });
-self.addEventListener('notificationclick',event=>{
- event.notification.close();
- event.waitUntil(clients.openWindow('./'));
+
+self.addEventListener('activate', event => {
+  event.waitUntil(self.clients.claim());
+});
+
+// Menerima push dari server
+self.addEventListener('push', event => {
+  let data = {
+    title: 'Divine Egg Alert',
+    body: 'Divine Egg terdeteksi!'
+  };
+
+  try {
+    if (event.data) {
+      data = { ...data, ...event.data.json() };
+    }
+  } catch (_) {}
+
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: './icon-192.png'
+    })
+  );
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(clients.openWindow('./'));
+});
+
+// Pesan dari halaman website untuk notifikasi tes
+self.addEventListener('message', event => {
+  if (event.data === 'TEST_NOTIFICATION') {
+    event.waitUntil(
+      self.registration.showNotification('Divine Egg Notification', {
+        body: 'Notifikasi tes berhasil!',
+        tag: 'divine-test'
+      })
+    );
+  }
 });
